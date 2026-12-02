@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795614774613,
+  "lastUpdate": 1796200300280,
   "repoUrl": "https://github.com/hrniels/Eventix",
   "entries": {
     "Eventix List Benchmark": [
@@ -12673,6 +12673,31 @@ window.BENCHMARK_DATA = {
           {
             "name": "ics/parse_directory/generated_calendar_dir",
             "value": 23711636.906666674,
+            "unit": "ns"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "name": "hrniels",
+            "username": "hrniels"
+          },
+          "committer": {
+            "name": "hrniels",
+            "username": "hrniels"
+          },
+          "id": "5a758ccead93dca4de97ee955382b80036b62c92",
+          "message": "ical: strip METHOD when importing.",
+          "timestamp": "2026-11-30T18:40:44Z",
+          "url": "https://github.com/hrniels/Eventix/pull/71/commits/5a758ccead93dca4de97ee955382b80036b62c92"
+        },
+        "date": 1796200299533,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "ics/parse_directory/generated_calendar_dir",
+            "value": 21493000.360000003,
             "unit": "ns"
           }
         ]
