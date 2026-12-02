@@ -44,6 +44,11 @@ impl Calendar {
         &self.props
     }
 
+    /// Removes the scheduling method, which CalDAV forbids on stored calendar objects.
+    pub(crate) fn remove_method(&mut self) {
+        self.props.retain(|prop| prop.name() != "METHOD");
+    }
+
     /// Returns a slice of the timezone components.
     pub fn timezones(&self) -> &[CalTimeZone] {
         &self.timezones

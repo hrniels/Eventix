@@ -240,13 +240,15 @@ impl CalDir {
     /// Imports a parsed external calendar, saving one resource per UID.
     ///
     /// Replaces existing UIDs at their current paths and assigns generated filenames to new ones.
-    /// Recurrence overrides and calendar metadata are retained when splitting resources.
+    /// Recurrence overrides and calendar metadata are retained except for the scheduling method,
+    /// which is not allowed in stored CalDAV resources.
     /// Returns an error if the directory is read-only or a resource cannot be saved. Resources are
     /// processed in UID order; earlier successful writes remain on disk and in memory on failure.
-    pub fn import(&mut self, calendar: Calendar) -> Result<(), ColError> {
+    pub fn import(&mut self, mut calendar: Calendar) -> Result<(), ColError> {
         if self.read_only {
             return Err(ColError::DirWriteProtected((*self.id).clone()));
         }
+        calendar.remove_method();
         let mut calendars = calendar.split_by_uid();
         calendars.sort_by(|a, b| a.components()[0].uid().cmp(b.components()[0].uid()));
         for calendar in calendars {
@@ -498,6 +500,35 @@ mod tests {
         assert!(dir.file_by_id("c").is_none());
         // No temporary files are left after the failed save.
         assert_eq!(std::fs::read_dir(tmp.path()).unwrap().count(), 2);
+    }
+
+    #[test]
+    fn import_removes_the_scheduling_method_but_keeps_other_properties() {
+        let tmp = tempfile::tempdir().unwrap();
+        let id = Arc::new(String::from("test"));
+        let mut dir = CalDir::new_empty(id, tmp.path().into(), "Test".into(), false);
+        let input: Calendar = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\n\
+            MeThOd:PUBLISH\r\nX-IMPORT-TEST:keep\r\n\
+            BEGIN:VEVENT\r\nUID:flight\r\nDTSTAMP:20261026T144334Z\r\n\
+            DTSTART:20261217T201000Z\r\nSUMMARY:Flight\r\nEND:VEVENT\r\n\
+            END:VCALENDAR\r\n"
+            .parse()
+            .unwrap();
+
+        let mut original = Vec::new();
+        input.write(&mut original).unwrap();
+        assert!(
+            String::from_utf8(original)
+                .unwrap()
+                .contains("METHOD:PUBLISH")
+        );
+        dir.import(input).unwrap();
+
+        let file = dir.file_by_id("flight").unwrap();
+        let serialized = std::fs::read_to_string(file.path()).unwrap();
+        assert!(!serialized.contains("METHOD:"));
+        assert!(serialized.contains("X-IMPORT-TEST:keep"));
+        assert!(serialized.contains("SUMMARY:Flight"));
     }
 
     #[test]
