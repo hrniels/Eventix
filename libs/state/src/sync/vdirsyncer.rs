@@ -178,8 +178,7 @@ pub(crate) enum SyncResult {
     /// The sync completed; the boolean indicates whether any items were added, updated,
     /// or deleted.
     Success(bool),
-    /// vdirsyncer reported a collection-structure change and requested re-discovery before
-    /// the next sync can proceed.
+    /// vdirsyncer requested that the collection cache be refreshed before retrying.
     NeedsDiscover,
 }
 
@@ -242,7 +241,7 @@ pub(crate) fn parse_output(
     let mut changes = CalendarChanges::default();
 
     for line in stderr.lines() {
-        // vdirsyncer will complain if a collection changes and request a re-discover
+        // vdirsyncer requests discovery when its collection cache is missing or stale.
         if line.contains("run `vdirsyncer discover") {
             return (SyncResult::NeedsDiscover, changes);
         }
@@ -471,38 +470,34 @@ impl VDirSyncer {
         }
     }
 
-    async fn run_sync(&mut self, names: Vec<String>) -> anyhow::Result<SyncColResult> {
+    async fn run_with_discover(&self, args: &[&str]) -> anyhow::Result<bool> {
         let mut tried_discover = false;
         loop {
-            let mut args = vec!["--config", self.cfg.to_str().unwrap(), "sync"];
-            let name_refs: Vec<&str> = names.iter().map(|s| s.as_str()).collect();
-            args.extend_from_slice(&name_refs);
+            let output = self.runner.run("vdirsyncer", args, None).await?;
+            let stderr = String::from_utf8_lossy(&output.stderr);
+            for line in stderr.lines() {
+                log_line(&self.log, &self.col_id, line).await?;
+            }
 
-            let output = self.runner.run("vdirsyncer", &args, None).await?;
-            let status = output.status;
-            let res = self.post_process(output).await?;
-
-            match res {
+            match parse_output(&stderr, &self.folder_id).0 {
                 SyncResult::NeedsDiscover => {
-                    // vdirsyncer reported a collection change and asked for re-discovery. Run
-                    // discover once and retry the sync. If discover was already attempted this
-                    // run, give up to avoid an infinite loop.
                     if tried_discover {
                         return Err(anyhow!("discover did not resolve sync error"));
                     }
                     self.run_discover().await?;
                     tried_discover = true;
-                    continue;
                 }
-                SyncResult::Success(res) => {
-                    if status.success() {
-                        return Ok(SyncColResult::Success(res));
-                    } else {
-                        return Err(self.command_failed(&args, status));
-                    }
-                }
+                SyncResult::Success(changed) if output.status.success() => return Ok(changed),
+                SyncResult::Success(_) => return Err(self.command_failed(args, output.status)),
             }
         }
+    }
+
+    async fn run_sync(&self, names: Vec<String>) -> anyhow::Result<SyncColResult> {
+        let mut args = vec!["--config", self.cfg.to_str().unwrap(), "sync"];
+        args.extend(names.iter().map(String::as_str));
+        let changed = self.run_with_discover(&args).await?;
+        Ok(SyncColResult::Success(changed))
     }
 
     async fn run_delete_sync(&self, names: Vec<String>) -> anyhow::Result<()> {
@@ -576,24 +571,6 @@ impl VDirSyncer {
 
         Ok(())
     }
-
-    async fn post_process(&self, output: Output) -> anyhow::Result<SyncResult> {
-        let stderr = String::from_utf8(output.stderr)?;
-        let (result, changes) = parse_output(&stderr, &self.folder_id);
-
-        // Log every line now that we have the full stderr string.
-        for line in stderr.lines() {
-            log_line(&self.log, &self.col_id, line).await?;
-        }
-
-        if matches!(result, SyncResult::NeedsDiscover) {
-            return Ok(result);
-        }
-
-        let _ = changes;
-
-        Ok(result)
-    }
 }
 
 #[async_trait]
@@ -613,15 +590,8 @@ impl Syncer for VDirSyncer {
             "--",
             filename,
         ];
-        let output = self.runner.run("vdirsyncer", &args, None).await?;
-        for line in String::from_utf8_lossy(&output.stderr).lines() {
-            log_line(&self.log, &self.col_id, line).await?;
-        }
-        if output.status.success() {
-            Ok(SyncColResult::Success(false))
-        } else {
-            Err(self.command_failed(&args, output.status))
-        }
+        self.run_with_discover(&args).await?;
+        Ok(SyncColResult::Success(false))
     }
 
     async fn discover(&mut self) -> anyhow::Result<SyncColResult> {
@@ -1089,6 +1059,45 @@ mod tests {
         assert_eq!(runner.calls().len(), 1);
     }
 
+    #[tokio::test]
+    async fn push_rediscovers_after_config_change_and_retries_same_item() {
+        let runner = FakeCommandRunner::new(
+            vec![
+                CannedOutput::failure(
+                    b"critical: Detected change in config file, \
+                      please run `vdirsyncer discover testcol`.\n",
+                ),
+                CannedOutput::success(b""),
+            ],
+            vec![(ExitStatus::from_raw(0), vec![])],
+        );
+        let (mut syncer, _tmp) = make_syncer_with_runner(runner.clone()).await;
+        syncer.folder_id.insert("folder".into(), "calendar".into());
+
+        let result = syncer.push_item("calendar", "event.ics").await.unwrap();
+        assert_eq!(result, SyncColResult::Success(false));
+
+        let config = syncer.cfg.to_str().unwrap();
+        let push_args = [
+            "--config",
+            config,
+            "push",
+            "testcol/folder",
+            "--",
+            "event.ics",
+        ];
+        let discover_args = ["--config", config, "discover", "testcol"];
+        let calls = runner.calls();
+        assert!(matches!(
+            calls.as_slice(),
+            [
+                RunCall::Run { args: first, .. },
+                RunCall::RunInteractive { args: discover, .. },
+                RunCall::Run { args: retry, .. },
+            ] if first == &push_args && discover == &discover_args && retry == first
+        ));
+    }
+
     // --- escape_value tests ---
 
     #[test]
@@ -1214,7 +1223,7 @@ mod tests {
         );
         let runner_ref = runner.clone();
 
-        let (mut syncer, _tmp) = make_syncer_with_runner(runner_ref).await;
+        let (syncer, _tmp) = make_syncer_with_runner(runner_ref).await;
         let result = syncer.run_sync(vec![]).await.unwrap();
         assert_eq!(result, SyncColResult::Success(false));
 
@@ -1246,7 +1255,7 @@ mod tests {
             vec![(ok_status, vec![])], // discover interactive response
         );
 
-        let (mut syncer, _tmp) = make_syncer_with_runner(runner).await;
+        let (syncer, _tmp) = make_syncer_with_runner(runner).await;
         let result = syncer.run_sync(vec![]).await;
         assert!(result.is_err());
         assert!(
@@ -1303,7 +1312,7 @@ mod tests {
     async fn run_sync_nonzero_exit_returns_error() {
         let runner = FakeCommandRunner::new(vec![CannedOutput::failure(b"")], vec![]);
 
-        let (mut syncer, _tmp) = make_syncer_with_runner(runner).await;
+        let (syncer, _tmp) = make_syncer_with_runner(runner).await;
         let result = syncer.run_sync(vec![]).await;
         assert!(result.is_err());
         let err = result.unwrap_err().to_string();
