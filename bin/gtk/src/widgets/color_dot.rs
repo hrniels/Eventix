@@ -31,34 +31,15 @@ impl ColorDot {
         });
         self.widget.queue_draw();
     }
-
-    pub fn bind_toggle(&self, button: &gtk::ToggleButton, color: gdk::RGBA) {
-        let weak = button.downgrade();
-        self.widget.set_draw_func(move |_, cr, width, height| {
-            let Some(button) = weak.upgrade() else { return };
-            let color = if button.is_active() {
-                color
-            } else {
-                gdk::RGBA::new(0.65, 0.65, 0.65, 1.0)
-            };
-            draw_circle(
-                cr,
-                width,
-                height,
-                color,
-                button.state_flags().contains(gtk::StateFlags::PRELIGHT),
-            );
-        });
-        let weak = self.widget.downgrade();
-        button.connect_state_flags_changed(move |_, _| {
-            if let Some(dot) = weak.upgrade() {
-                dot.queue_draw();
-            }
-        });
-    }
 }
 
-fn draw_circle(cr: &gtk::cairo::Context, width: i32, height: i32, color: gdk::RGBA, hover: bool) {
+pub(super) fn draw_circle(
+    cr: &gtk::cairo::Context,
+    width: i32,
+    height: i32,
+    color: gdk::RGBA,
+    hover: bool,
+) {
     cr.set_source_rgba(
         color.red().into(),
         color.green().into(),
