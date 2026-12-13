@@ -91,6 +91,18 @@
   </screenshots>
 
   <releases>
+    <release version="2.0.3" date="2026-12-13">
+      <description>
+        <ul>
+            <li>Do not create Teams meetings with O365.</li>
+            <li>Fixed calendar hover background.</li>
+            <li>Added missing rediscover on pushes.</li>
+            <li>Improved list UX.</li>
+            <li>Updated davmail and Rust/python dependencies.</li>
+            <li>Updated to GNOME runtime version 51.</li>
+        </ul>
+      </description>
+    </release>
     <release version="2.0.2" date="2026-12-02">
       <description>
         <ul>
