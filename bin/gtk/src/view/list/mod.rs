@@ -536,6 +536,11 @@ mod tests {
         gtk::gio::resources_register_include!("eventix.gresource").unwrap();
         crate::style::install(&gdk::Display::default().unwrap());
         let view = ListView::new();
+        let actions = Rc::new(RefCell::new(Vec::new()));
+        let recorded = actions.clone();
+        view.connect_action(move |row, action| {
+            recorded.borrow_mut().push((row.uid.clone(), action));
+        });
         let weak = Rc::downgrade(&view);
         view.connect_load_rows(move |request| {
             weak.upgrade()
@@ -621,6 +626,16 @@ mod tests {
             descendants::<gtk::Label>(list.upcast_ref())
                 .iter()
                 .any(|label| label.is_mapped() && label.text() == "Item 4999")
+        );
+        list.emit_by_name::<()>("activate", &[&4999u32]);
+        assert_eq!(
+            actions.take(),
+            vec![("item-4999".into(), MenuAction::Details)]
+        );
+        assert!(
+            descendants::<gtk::MenuButton>(list.upcast_ref())
+                .iter()
+                .all(|button| button.popover().is_none())
         );
         navigate(gdk::Key::Return);
         let menu = descendants::<gtk::MenuButton>(list.upcast_ref())
@@ -746,6 +761,11 @@ mod tests {
         view.connect_occurrence_action(move |target, action| {
             recorded.borrow_mut().push((target.item.clone(), action));
         });
+        let series_actions = Rc::new(RefCell::new(Vec::new()));
+        let recorded = series_actions.clone();
+        view.connect_action(move |row, action| {
+            recorded.borrow_mut().push((row.uid.clone(), action))
+        });
         view.set_snapshot(snapshot(Filter::default()));
         let window = gtk::Window::builder()
             .default_width(1000)
@@ -760,27 +780,29 @@ mod tests {
             }
         };
         drain();
-        let expand = descendants::<gtk::Box>(view.widget.upcast_ref())
+        let expand = descendants::<gtk::Button>(view.widget.upcast_ref())
             .into_iter()
-            .find(|button| button.tooltip_text().as_deref() == Some("Expand occurrences"))
+            .find(|button| {
+                button.is_mapped() && button.tooltip_text().as_deref() == Some("Expand occurrences")
+            })
             .unwrap();
-        assert_eq!(expand.cursor().unwrap().name().as_deref(), Some("pointer"));
-        let click_row = |content: &gtk::Box, x: f64, y: f64| {
-            let click = content
-                .observe_controllers()
-                .snapshot()
-                .into_iter()
-                .filter_map(|controller| controller.downcast::<gtk::GestureClick>().ok())
-                .find(|click| click.button() == gtk::gdk::BUTTON_PRIMARY)
-                .unwrap();
-            click.emit_by_name::<()>("released", &[&1i32, &x, &y]);
+        let bounds = expand.compute_bounds(&window).unwrap();
+        assert!(
+            bounds.width() >= 36.0 && bounds.height() >= 34.0,
+            "{bounds:?}"
+        );
+        let list = descendants::<gtk::ListView>(view.widget.upcast_ref()).remove(0);
+        let activate_series = |count| {
+            list.emit_by_name::<()>("activate", &[&0u32]);
+            assert_eq!(view.results.model.n_items(), count);
+            assert_eq!(
+                series_actions.take(),
+                vec![("item-0".into(), MenuAction::Details)]
+            );
         };
-        let arrow = descendants::<gtk::Image>(expand.upcast_ref())
-            .into_iter()
-            .find(|image| image.has_css_class("ev_list_disclosure"))
-            .unwrap();
-        assert_eq!(arrow.icon_name().as_deref(), Some("pan-end-symbolic"));
-        click_row(&expand, 20.0, 20.0);
+        assert_eq!(expand.icon_name().as_deref(), Some("pan-end-symbolic"));
+        activate_series(5000);
+        expand.emit_clicked();
         drain();
         assert_eq!(view.results.model.n_items(), 5008);
         assert!(
@@ -788,23 +810,13 @@ mod tests {
                 .iter()
                 .any(|label| label.text() == "Occurrences")
         );
-        let expanded = descendants::<gtk::Box>(view.widget.upcast_ref())
-            .into_iter()
-            .find(|content| content.tooltip_text().as_deref() == Some("Collapse occurrences"))
-            .unwrap();
-        let arrow = descendants::<gtk::Image>(expanded.upcast_ref())
-            .into_iter()
-            .find(|image| image.has_css_class("ev_list_disclosure"))
-            .unwrap();
-        assert_eq!(arrow.icon_name().as_deref(), Some("pan-down-symbolic"));
-        let base_menu = expanded.last_child().unwrap();
-        let bounds = base_menu.compute_bounds(&expanded).unwrap();
-        click_row(&expanded, bounds.x() as f64 + 2.0, bounds.y() as f64 + 2.0);
+        assert_eq!(expand.icon_name().as_deref(), Some("pan-down-symbolic"));
         assert_eq!(
-            view.results.model.n_items(),
-            5008,
-            "menu clicks do not toggle expansion"
+            expand.tooltip_text().as_deref(),
+            Some("Collapse occurrences")
         );
+        activate_series(5008);
+        let expanded = expand.parent().unwrap().parent().unwrap().parent().unwrap();
         let occurrences: Vec<_> = descendants::<gtk::Box>(view.widget.upcast_ref())
             .into_iter()
             .filter(|widget| widget.is_mapped() && widget.has_css_class("ev_list_occurrence"))
@@ -848,6 +860,7 @@ mod tests {
             assert!(
                 descendants::<gtk::Button>(content.upcast_ref())
                     .iter()
+                    .filter(|button| button.is_mapped())
                     .all(|button| button.is_ancestor(&menus[0])),
                 "there are no individual action buttons"
             );
@@ -857,7 +870,22 @@ mod tests {
             4,
             "each occurrence shows its own response state"
         );
+        let item = view
+            .results
+            .model
+            .item(2)
+            .and_downcast::<ListItem>()
+            .unwrap();
+        let Some(super::item::Entry::Occurrence(row)) = item.entry().clone() else {
+            panic!("expected an occurrence");
+        };
+        list.emit_by_name::<()>("activate", &[&2u32]);
+        assert_eq!(
+            commands.take(),
+            vec![(row.item.clone(), MenuAction::Details)]
+        );
         let menu = descendants::<gtk::MenuButton>(occurrences[0].upcast_ref()).remove(0);
+        assert!(menu.popover().is_none());
         menu.popup();
         drain();
         assert!(menu.popover().is_some());
@@ -876,7 +904,6 @@ mod tests {
             .into_iter()
             .find(|button| button.label().as_deref() == Some("Load earlier"))
             .unwrap();
-        let list = descendants::<gtk::ListView>(view.widget.upcast_ref()).remove(0);
         let selection = list.model().and_downcast::<gtk::SingleSelection>().unwrap();
         selection.set_selected(1);
         drain();
@@ -955,11 +982,11 @@ mod tests {
                 .filter(|row| row.is_mapped())
                 .all(|row| row.height() == 45)
         );
-        let collapse = descendants::<gtk::Box>(view.widget.upcast_ref())
+        let collapse = descendants::<gtk::Button>(view.widget.upcast_ref())
             .into_iter()
             .find(|button| button.tooltip_text().as_deref() == Some("Collapse occurrences"))
             .unwrap();
-        click_row(&collapse, 20.0, 20.0);
+        collapse.emit_clicked();
         drain();
         assert_eq!(view.results.model.n_items(), 5000);
         window.close();
@@ -1915,18 +1942,17 @@ mod tests {
         let marker = descendants::<gtk::Overlay>(&root).remove(0);
         let menu = descendants::<gtk::MenuButton>(&root).remove(0);
         assert!(summary.has_css_class("ev_list_completed"));
-        assert_eq!(root.tooltip_text().as_deref(), Some("Expand occurrences"));
-        let controllers = root.observe_controllers().n_items();
-        let click = root
-            .observe_controllers()
-            .snapshot()
+        let disclosure = descendants::<gtk::Button>(&root)
             .into_iter()
-            .filter_map(|controller| controller.downcast::<gtk::GestureClick>().ok())
-            .find(|click| click.button() == gtk::gdk::BUTTON_PRIMARY)
+            .find(|button| button.has_css_class("ev_list_disclosure"))
             .unwrap();
+        assert_eq!(
+            disclosure.tooltip_text().as_deref(),
+            Some("Expand occurrences")
+        );
         content.clear();
         assert!(menu.activate_action("item.edit", None).is_err());
-        click.emit_by_name::<()>("released", &[&1i32, &0.0f64, &0.0f64]);
+        disclosure.emit_clicked();
         assert!(
             !model.is_expanded(&id),
             "unbound expansion handlers do nothing"
@@ -1958,16 +1984,14 @@ mod tests {
         assert!(!summary.has_css_class("ev_list_completed"));
         assert_eq!(marker.tooltip_text().as_deref(), Some("Home"));
         assert!(!root.is_focusable());
-        assert!(root.tooltip_text().is_none());
-        assert!(root.cursor().is_none());
-        assert_eq!(root.observe_controllers().n_items(), controllers);
+        assert!(!disclosure.parent().unwrap().is_visible());
         assert!(menu.activate_action("item.edit", None).is_err());
         menu.activate_action("item.copy-uid", None).unwrap();
         assert_eq!(
             commands.borrow().as_slice(),
             &[("item-1".into(), MenuAction::CopyUid)]
         );
-        click.emit_by_name::<()>("released", &[&1i32, &0.0f64, &0.0f64]);
+        disclosure.emit_clicked();
         assert!(!model.is_expanded(&id));
         assert!(!model.is_expanded(&event_id));
 
@@ -2031,7 +2055,7 @@ mod tests {
         item.set_row(Some(event));
         content.update(&item, &*german, &actions, &occurrence_actions);
         assert_eq!(menu.tooltip_text().as_deref(), Some("Aktionen"));
-        click.emit_by_name::<()>("released", &[&1i32, &0.0f64, &0.0f64]);
+        disclosure.emit_clicked();
         assert_eq!(requests.borrow().len(), 2);
         for request in requests.borrow().iter() {
             assert_eq!(request.item, event_id);
