@@ -13,6 +13,12 @@
     },
     {
         "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/ch/qos/reload4j/reload4j/1.2.22/reload4j-1.2.22.jar",
+        "sha256": "222f90d3e69541218ef6e70547749d693bd4c1846817e5bd7949b3e28950f99f",
+        "dest": "flatpak/java-deps/ch/qos/reload4j/reload4j/1.2.22"
+    },
+    {
+        "type": "file",
         "url": "https://repo.maven.apache.org/maven2/ch/qos/reload4j/reload4j/1.2.22/reload4j-1.2.22.pom",
         "sha256": "f138fbe0f0bfeb8e942ae76484296828bd9aefb67aab3b4871ec85873767e4fc",
         "dest": "flatpak/java-deps/ch/qos/reload4j/reload4j/1.2.22"
@@ -49,27 +55,171 @@
     },
     {
         "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/com/ethlo/time/itu/1.10.2/itu-1.10.2.jar",
+        "sha256": "0424b2ff0c20265a084a32a4907521b28e7b86af25d131987a6b31ef63b9687c",
+        "dest": "flatpak/java-deps/com/ethlo/time/itu/1.10.2"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/com/ethlo/time/itu/1.10.2/itu-1.10.2.pom",
+        "sha256": "f1c10522cbc763fd351c790b57c251edcc1efd052da78d150ba07b55337f7b2d",
+        "dest": "flatpak/java-deps/com/ethlo/time/itu/1.10.2"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-annotations/2.17.2/jackson-annotations-2.17.2.jar",
+        "sha256": "873a606e23507969f9bbbea939d5e19274a88775ea5a169ba7e2d795aa5156e1",
+        "dest": "flatpak/java-deps/com/fasterxml/jackson/core/jackson-annotations/2.17.2"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-annotations/2.17.2/jackson-annotations-2.17.2.pom",
+        "sha256": "4378184d608adcdbbb04a778bc6466863f07a4552a72044465c910403f9ec0bb",
+        "dest": "flatpak/java-deps/com/fasterxml/jackson/core/jackson-annotations/2.17.2"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-core/2.17.1/jackson-core-2.17.1.pom",
+        "sha256": "d948831209a04c01391b93aaee7ad34a1c9e94863f9e7685c2f5b6149a2ab39d",
+        "dest": "flatpak/java-deps/com/fasterxml/jackson/core/jackson-core/2.17.1"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-core/2.17.2/jackson-core-2.17.2.jar",
+        "sha256": "721a189241dab0525d9e858e5cb604d3ecc0ede081e2de77d6f34fa5779a5b46",
+        "dest": "flatpak/java-deps/com/fasterxml/jackson/core/jackson-core/2.17.2"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-core/2.17.2/jackson-core-2.17.2.pom",
+        "sha256": "17821e1988e832707ab471af1a306f4a5ee50134f22d8d2717b58da859eb35bb",
+        "dest": "flatpak/java-deps/com/fasterxml/jackson/core/jackson-core/2.17.2"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.17.1/jackson-databind-2.17.1.pom",
+        "sha256": "60a08a986ac313ad3e32688a4e327a61283a8a801ad6fa61579f8c4be6dc8f6c",
+        "dest": "flatpak/java-deps/com/fasterxml/jackson/core/jackson-databind/2.17.1"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.17.2/jackson-databind-2.17.2.jar",
+        "sha256": "c04993f33c0f845342653784f14f38373d005280e6359db5f808701cfae73c0c",
+        "dest": "flatpak/java-deps/com/fasterxml/jackson/core/jackson-databind/2.17.2"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.17.2/jackson-databind-2.17.2.pom",
+        "sha256": "d2450698bae90be338f2b99faeda694cd450adb52124213e7a53b41219b54062",
+        "dest": "flatpak/java-deps/com/fasterxml/jackson/core/jackson-databind/2.17.2"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/dataformat/jackson-dataformat-xml/2.17.2/jackson-dataformat-xml-2.17.2.jar",
+        "sha256": "517add5f3848517894b319a93a7ebfc1c21737b2c17c9acccd38fea97d6adc6f",
+        "dest": "flatpak/java-deps/com/fasterxml/jackson/dataformat/jackson-dataformat-xml/2.17.2"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/dataformat/jackson-dataformat-xml/2.17.2/jackson-dataformat-xml-2.17.2.pom",
+        "sha256": "80a9b9e7747e139eb938b66eb3d87fba3d40953085a253152221b3048056cd6c",
+        "dest": "flatpak/java-deps/com/fasterxml/jackson/dataformat/jackson-dataformat-xml/2.17.2"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/dataformat/jackson-dataformat-yaml/2.17.1/jackson-dataformat-yaml-2.17.1.jar",
+        "sha256": "83f38459593bc10caeb1fa2653616813b1743b6bed67163c8ae8e5a4d32a5456",
+        "dest": "flatpak/java-deps/com/fasterxml/jackson/dataformat/jackson-dataformat-yaml/2.17.1"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/dataformat/jackson-dataformat-yaml/2.17.1/jackson-dataformat-yaml-2.17.1.pom",
+        "sha256": "adaa38542df7c91a9f52599dbf608b3371879f95747fa62d9fcf84ea9e10cf9a",
+        "dest": "flatpak/java-deps/com/fasterxml/jackson/dataformat/jackson-dataformat-yaml/2.17.1"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/dataformat/jackson-dataformats-text/2.17.1/jackson-dataformats-text-2.17.1.pom",
+        "sha256": "04883f62cca7a92b15d97bd76fccde3e3082c18ecb0494943b220bae2a0b872b",
+        "dest": "flatpak/java-deps/com/fasterxml/jackson/dataformat/jackson-dataformats-text/2.17.1"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/jackson-base/2.17.1/jackson-base-2.17.1.pom",
+        "sha256": "e0aefc61d38fcddd955ffeec01bb75104f1bbfffa3a6ecb58dbe74afb715e322",
+        "dest": "flatpak/java-deps/com/fasterxml/jackson/jackson-base/2.17.1"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/jackson-base/2.17.2/jackson-base-2.17.2.pom",
+        "sha256": "7cf9c59fbd14c9056747137b90d70a95e87760dfe1b82456b9f02317d5b56faf",
+        "dest": "flatpak/java-deps/com/fasterxml/jackson/jackson-base/2.17.2"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/jackson-bom/2.17.1/jackson-bom-2.17.1.pom",
+        "sha256": "9f4461228e129103eed7a302dc1001ab2e4c82dd3cea915c2a7dbb8cc61efd25",
+        "dest": "flatpak/java-deps/com/fasterxml/jackson/jackson-bom/2.17.1"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/jackson-bom/2.17.2/jackson-bom-2.17.2.pom",
+        "sha256": "1f472b0bc2004d5cf421ac48871417f84189e78f35c049718387fd8b44fb9f32",
+        "dest": "flatpak/java-deps/com/fasterxml/jackson/jackson-bom/2.17.2"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/jackson-parent/2.17/jackson-parent-2.17.pom",
+        "sha256": "aee6de4a97283b040e43f4dad575e7b74796cd984d89276f7ec7567380c8a29d",
+        "dest": "flatpak/java-deps/com/fasterxml/jackson/jackson-parent/2.17"
+    },
+    {
+        "type": "file",
         "url": "https://repo.maven.apache.org/maven2/com/fasterxml/oss-parent/38/oss-parent-38.pom",
         "sha256": "c83f8f45dfdca8d0b6b3661c60b3f84780f671b12e06f91ad5d1c1a1d1f966e8",
         "dest": "flatpak/java-deps/com/fasterxml/oss-parent/38"
     },
     {
         "type": "file",
-        "url": "https://repo.maven.apache.org/maven2/com/fasterxml/oss-parent/45/oss-parent-45.pom",
-        "sha256": "f005ec0ae37ad94a0d060d8ba3b79e6659510fbb5ea5e464c358d91c33c3c17b",
-        "dest": "flatpak/java-deps/com/fasterxml/oss-parent/45"
+        "url": "https://repo.maven.apache.org/maven2/com/fasterxml/oss-parent/50/oss-parent-50.pom",
+        "sha256": "f5da55dd7b88fb170c46801d17774a652fb2f4581fb5b1d0a5fc86aa182b8577",
+        "dest": "flatpak/java-deps/com/fasterxml/oss-parent/50"
     },
     {
         "type": "file",
-        "url": "https://repo.maven.apache.org/maven2/com/fasterxml/woodstox/woodstox-core/6.4.0/woodstox-core-6.4.0.jar",
-        "sha256": "d6eb9f2f40049a7a808baf11ffba0737648e62ff52fde9271d808e5d57a27279",
-        "dest": "flatpak/java-deps/com/fasterxml/woodstox/woodstox-core/6.4.0"
+        "url": "https://repo.maven.apache.org/maven2/com/fasterxml/oss-parent/55/oss-parent-55.pom",
+        "sha256": "0f5e18f2b35ebf6d839f7fd549972883f696c210f9ae3230afd2c20ba886c04d",
+        "dest": "flatpak/java-deps/com/fasterxml/oss-parent/55"
     },
     {
         "type": "file",
-        "url": "https://repo.maven.apache.org/maven2/com/fasterxml/woodstox/woodstox-core/6.4.0/woodstox-core-6.4.0.pom",
-        "sha256": "62814821db0cdbec44c1ed5917e6f66452d1cc8dd899561878275fd7d5220e79",
-        "dest": "flatpak/java-deps/com/fasterxml/woodstox/woodstox-core/6.4.0"
+        "url": "https://repo.maven.apache.org/maven2/com/fasterxml/oss-parent/58/oss-parent-58.pom",
+        "sha256": "5670e6ac1c4ddcc9d413cf87997a5da2efaa4d2abe439363af9ef102a0a09e40",
+        "dest": "flatpak/java-deps/com/fasterxml/oss-parent/58"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/com/fasterxml/woodstox/woodstox-core/6.5.1/woodstox-core-6.5.1.jar",
+        "sha256": "c928d60665c6415fb1c39775cf95cfc44f7f4580cf5ab01b1c380ebffd76887f",
+        "dest": "flatpak/java-deps/com/fasterxml/woodstox/woodstox-core/6.5.1"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/com/fasterxml/woodstox/woodstox-core/6.5.1/woodstox-core-6.5.1.pom",
+        "sha256": "4839654e16b1714e74f51abcb378d8356814ab8f4d5273d1dd2f1ce8a390addc",
+        "dest": "flatpak/java-deps/com/fasterxml/woodstox/woodstox-core/6.5.1"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/com/fasterxml/woodstox/woodstox-core/6.7.0/woodstox-core-6.7.0.jar",
+        "sha256": "81cdeef50567735bda9f6b4aabe0cc0a3f6c04f15569192bc6505393d2612c25",
+        "dest": "flatpak/java-deps/com/fasterxml/woodstox/woodstox-core/6.7.0"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/com/fasterxml/woodstox/woodstox-core/6.7.0/woodstox-core-6.7.0.pom",
+        "sha256": "a11608fb92e1980f3d8c946265247140fbe37db691e115343875ab897abc4cc7",
+        "dest": "flatpak/java-deps/com/fasterxml/woodstox/woodstox-core/6.7.0"
     },
     {
         "type": "file",
@@ -82,6 +232,30 @@
         "url": "https://repo.maven.apache.org/maven2/com/github/luben/zstd-jni/1.5.7-9/zstd-jni-1.5.7-9.pom",
         "sha256": "4412e133520b8f9d01d3601080ce7fe146ee486f6a5a69ca9278d4a4ec69704d",
         "dest": "flatpak/java-deps/com/github/luben/zstd-jni/1.5.7-9"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/com/github/package-url/packageurl-java/1.5.0/packageurl-java-1.5.0.jar",
+        "sha256": "e45551727707acc0c56ac62d56964332ea0f138d6cc3656d988b9369150f5247",
+        "dest": "flatpak/java-deps/com/github/package-url/packageurl-java/1.5.0"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/com/github/package-url/packageurl-java/1.5.0/packageurl-java-1.5.0.pom",
+        "sha256": "42fdf46c5355bcb9aa0b240d52ac9d89ee728f8cb1386e43127588af916b3e06",
+        "dest": "flatpak/java-deps/com/github/package-url/packageurl-java/1.5.0"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/com/networknt/json-schema-validator/1.5.1/json-schema-validator-1.5.1.jar",
+        "sha256": "de015f79d4a63d22c002bad76bb30c039cafa205465eef8770e2c6b85880ded7",
+        "dest": "flatpak/java-deps/com/networknt/json-schema-validator/1.5.1"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/com/networknt/json-schema-validator/1.5.1/json-schema-validator-1.5.1.pom",
+        "sha256": "c7506ff13804ed00ace6b235de47d3e77104fd557815428ab31e0a48846743b0",
+        "dest": "flatpak/java-deps/com/networknt/json-schema-validator/1.5.1"
     },
     {
         "type": "file",
@@ -127,15 +301,15 @@
     },
     {
         "type": "file",
-        "url": "https://repo.maven.apache.org/maven2/commons-codec/commons-codec/1.15/commons-codec-1.15.jar",
-        "sha256": "b3e9f6d63a790109bf0d056611fbed1cf69055826defeb9894a71369d246ed63",
-        "dest": "flatpak/java-deps/commons-codec/commons-codec/1.15"
+        "url": "https://repo.maven.apache.org/maven2/commons-codec/commons-codec/1.17.1/commons-codec-1.17.1.jar",
+        "sha256": "f9f6cb103f2ddc3c99a9d80ada2ae7bf0685111fd6bffccb72033d1da4e6ff23",
+        "dest": "flatpak/java-deps/commons-codec/commons-codec/1.17.1"
     },
     {
         "type": "file",
-        "url": "https://repo.maven.apache.org/maven2/commons-codec/commons-codec/1.15/commons-codec-1.15.pom",
-        "sha256": "c86ee198a35a3715487860f419cbf642e7e4d9e8714777947dbe6a4e3a20ab58",
-        "dest": "flatpak/java-deps/commons-codec/commons-codec/1.15"
+        "url": "https://repo.maven.apache.org/maven2/commons-codec/commons-codec/1.17.1/commons-codec-1.17.1.pom",
+        "sha256": "7fa0db4d8150daf932958b8aea89ee24abb4d18e2316a5de535278fc131512a0",
+        "dest": "flatpak/java-deps/commons-codec/commons-codec/1.17.1"
     },
     {
         "type": "file",
@@ -148,6 +322,30 @@
         "url": "https://repo.maven.apache.org/maven2/commons-codec/commons-codec/1.19.0/commons-codec-1.19.0.pom",
         "sha256": "e0f3269fa23de0c83130c5659f5f9514cc5422c0bcdf45f2eae004a78b9fca34",
         "dest": "flatpak/java-deps/commons-codec/commons-codec/1.19.0"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/commons-codec/commons-codec/1.23.0/commons-codec-1.23.0.jar",
+        "sha256": "47504a3ce71d73a1b0af07675546b8d8c5af87f82ef12b6381f9eb3c17dd5a5b",
+        "dest": "flatpak/java-deps/commons-codec/commons-codec/1.23.0"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/commons-codec/commons-codec/1.23.0/commons-codec-1.23.0.pom",
+        "sha256": "8c234370108606fee866044f5795124d941708ff4e70bfe7208e6b3d4d304031",
+        "dest": "flatpak/java-deps/commons-codec/commons-codec/1.23.0"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/commons-io/commons-io/2.16.1/commons-io-2.16.1.jar",
+        "sha256": "f41f7baacd716896447ace9758621f62c1c6b0a91d89acee488da26fc477c84f",
+        "dest": "flatpak/java-deps/commons-io/commons-io/2.16.1"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/commons-io/commons-io/2.16.1/commons-io-2.16.1.pom",
+        "sha256": "5777d292251c7895c04a4c57015683ec3b353a12486c9b3e7178e9b0b3c38fff",
+        "dest": "flatpak/java-deps/commons-io/commons-io/2.16.1"
     },
     {
         "type": "file",
@@ -199,6 +397,18 @@
     },
     {
         "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/commons-logging/commons-logging/1.3.5/commons-logging-1.3.5.jar",
+        "sha256": "6d7a744e4027649fbb50895df9497d109f98c766a637062fe8d2eabbb3140ba4",
+        "dest": "flatpak/java-deps/commons-logging/commons-logging/1.3.5"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/commons-logging/commons-logging/1.3.5/commons-logging-1.3.5.pom",
+        "sha256": "ccf4a30346f5027b9496abd56290ac26d159abf2be64df1265611dc9400b9d68",
+        "dest": "flatpak/java-deps/commons-logging/commons-logging/1.3.5"
+    },
+    {
+        "type": "file",
         "url": "https://repo.maven.apache.org/maven2/javax/activation/activation/1.1.1/activation-1.1.1.jar",
         "sha256": "ae475120e9fcd99b4b00b38329bd61cdc5eb754eee03fe66c01f50e137724f99",
         "dest": "flatpak/java-deps/javax/activation/activation/1.1.1"
@@ -235,15 +445,15 @@
     },
     {
         "type": "file",
-        "url": "https://repo.maven.apache.org/maven2/junit/junit/4.13.1/junit-4.13.1.jar",
-        "sha256": "c30719db974d6452793fe191b3638a5777005485bae145924044530ffa5f6122",
-        "dest": "flatpak/java-deps/junit/junit/4.13.1"
+        "url": "https://repo.maven.apache.org/maven2/junit/junit/4.13.2/junit-4.13.2.jar",
+        "sha256": "8e495b634469d64fb8acfa3495a065cbacc8a0fff55ce1e31007be4c16dc57d3",
+        "dest": "flatpak/java-deps/junit/junit/4.13.2"
     },
     {
         "type": "file",
-        "url": "https://repo.maven.apache.org/maven2/junit/junit/4.13.1/junit-4.13.1.pom",
-        "sha256": "c68defdedaaaeae1432e12a5302bf2bfa05057d8b5acc65aaa3f3d9853ff40d6",
-        "dest": "flatpak/java-deps/junit/junit/4.13.1"
+        "url": "https://repo.maven.apache.org/maven2/junit/junit/4.13.2/junit-4.13.2.pom",
+        "sha256": "569b6977ee4603c965c1c46c3058fa6e969291b0160eb6964dd092cd89eadd94",
+        "dest": "flatpak/java-deps/junit/junit/4.13.2"
     },
     {
         "type": "file",
@@ -313,9 +523,15 @@
     },
     {
         "type": "file",
-        "url": "https://repo.maven.apache.org/maven2/org/apache/apache/30/apache-30.pom",
-        "sha256": "63dd4a393a9c0dfcb314efe83871a41d243bc8d200cbc7f2d197f30da78239d8",
-        "dest": "flatpak/java-deps/org/apache/apache/30"
+        "url": "https://repo.maven.apache.org/maven2/org/apache/apache/31/apache-31.pom",
+        "sha256": "555d0c9eaa69c042aff924927b9381e8f8174136d355eead445224452e6291cc",
+        "dest": "flatpak/java-deps/org/apache/apache/31"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/org/apache/apache/32/apache-32.pom",
+        "sha256": "cfd872c0ec27f53ae68f43dbc0fecded8add773079a53afbd390e407b42ce72f",
+        "dest": "flatpak/java-deps/org/apache/apache/32"
     },
     {
         "type": "file",
@@ -361,6 +577,18 @@
     },
     {
         "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-collections4/4.4/commons-collections4-4.4.jar",
+        "sha256": "1df8b9430b5c8ed143d7815e403e33ef5371b2400aadbe9bda0883762e0846d1",
+        "dest": "flatpak/java-deps/org/apache/commons/commons-collections4/4.4"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-collections4/4.4/commons-collections4-4.4.pom",
+        "sha256": "271bd673839af46e73aff957e2918d4bf96f5ac4f6c6cf4d5be93fd1f1271c4d",
+        "dest": "flatpak/java-deps/org/apache/commons/commons-collections4/4.4"
+    },
+    {
+        "type": "file",
         "url": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-compress/1.28.0/commons-compress-1.28.0.jar",
         "sha256": "e1522945218456f3649a39bc4afd70ce4bd466221519dba7d378f2141a4642ca",
         "dest": "flatpak/java-deps/org/apache/commons/commons-compress/1.28.0"
@@ -370,6 +598,24 @@
         "url": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-compress/1.28.0/commons-compress-1.28.0.pom",
         "sha256": "033f4c78d632da88d0eb8ead974fc14a264392cebf12ab6c68d6cea7adf0c64a",
         "dest": "flatpak/java-deps/org/apache/commons/commons-compress/1.28.0"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-lang3/3.15.0/commons-lang3-3.15.0.pom",
+        "sha256": "0cb75cb1e87d28b4c45492fc8c6cc81d7cca3cb4882896735e28e448cdf810ce",
+        "dest": "flatpak/java-deps/org/apache/commons/commons-lang3/3.15.0"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-lang3/3.17.0/commons-lang3-3.17.0.jar",
+        "sha256": "6ee731df5c8e5a2976a1ca023b6bb320ea8d3539fbe64c8a1d5cb765127c33b4",
+        "dest": "flatpak/java-deps/org/apache/commons/commons-lang3/3.17.0"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-lang3/3.17.0/commons-lang3-3.17.0.pom",
+        "sha256": "351c6e4940e939b1f330df47f60f13ba383db81ee008181af541f3a2a6d2a56c",
+        "dest": "flatpak/java-deps/org/apache/commons/commons-lang3/3.17.0"
     },
     {
         "type": "file",
@@ -385,6 +631,12 @@
     },
     {
         "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-parent/105/commons-parent-105.pom",
+        "sha256": "31a68daabb4b361453788b9045ac87a6ae87c705e578facd99e4d9ddb6a481e9",
+        "dest": "flatpak/java-deps/org/apache/commons/commons-parent/105"
+    },
+    {
+        "type": "file",
         "url": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-parent/34/commons-parent-34.pom",
         "sha256": "3a2e69d06d641d1f3b293126dc9e2e4ea6563bf8c36c87e0ab6fa4292d04b79c",
         "dest": "flatpak/java-deps/org/apache/commons/commons-parent/34"
@@ -397,9 +649,27 @@
     },
     {
         "type": "file",
-        "url": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-parent/52/commons-parent-52.pom",
-        "sha256": "75dbe8f34e98e4c3ff42daae4a2f9eb4cbcd3b5f1047d54460ace906dbb4502e",
-        "dest": "flatpak/java-deps/org/apache/commons/commons-parent/52"
+        "url": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-parent/48/commons-parent-48.pom",
+        "sha256": "1e1f7de9370a7b7901f128f1dacd1422be74e3f47f9558b0f79e04c0637ca0b4",
+        "dest": "flatpak/java-deps/org/apache/commons/commons-parent/48"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-parent/69/commons-parent-69.pom",
+        "sha256": "d50da9c39bdca823d618d1b4a03b73f196497fcb8616fd0da727c8623592a9bb",
+        "dest": "flatpak/java-deps/org/apache/commons/commons-parent/69"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-parent/71/commons-parent-71.pom",
+        "sha256": "95b7be70f316ae4ca22f6fbdd08de2182e87cd874a650de7c3d3386a747a82a3",
+        "dest": "flatpak/java-deps/org/apache/commons/commons-parent/71"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-parent/73/commons-parent-73.pom",
+        "sha256": "4ed44560b07f8448479dfd1e83a422ba4e83e60b36e51b2871ac502a6d5c1bea",
+        "dest": "flatpak/java-deps/org/apache/commons/commons-parent/73"
     },
     {
         "type": "file",
@@ -463,21 +733,21 @@
     },
     {
         "type": "file",
-        "url": "https://repo.maven.apache.org/maven2/org/apache/jackrabbit/jackrabbit-parent/2.20.15/jackrabbit-parent-2.20.15.pom",
-        "sha256": "0404fc2b44c94d0dbb5dff255f7e7334c1c8229f6d1175780ad24a0238c1255e",
-        "dest": "flatpak/java-deps/org/apache/jackrabbit/jackrabbit-parent/2.20.15"
+        "url": "https://repo.maven.apache.org/maven2/org/apache/jackrabbit/jackrabbit-parent/2.20.18/jackrabbit-parent-2.20.18.pom",
+        "sha256": "49ccda34cbae8dbc2cf09b0a9461b0be2f1e3da0ebbbbec44a8a0075847fecee",
+        "dest": "flatpak/java-deps/org/apache/jackrabbit/jackrabbit-parent/2.20.18"
     },
     {
         "type": "file",
-        "url": "https://repo.maven.apache.org/maven2/org/apache/jackrabbit/jackrabbit-webdav/2.20.15/jackrabbit-webdav-2.20.15.jar",
-        "sha256": "aa201c6acb1d2ea89a62b4270ae83d3316a244870be2520d4b5ddcb269f8b8c3",
-        "dest": "flatpak/java-deps/org/apache/jackrabbit/jackrabbit-webdav/2.20.15"
+        "url": "https://repo.maven.apache.org/maven2/org/apache/jackrabbit/jackrabbit-webdav/2.20.18/jackrabbit-webdav-2.20.18.jar",
+        "sha256": "4400e1dc4b030cfb162db7b15b2a3dc2444b9461c9802f6872d8fc8b6ad9e3e0",
+        "dest": "flatpak/java-deps/org/apache/jackrabbit/jackrabbit-webdav/2.20.18"
     },
     {
         "type": "file",
-        "url": "https://repo.maven.apache.org/maven2/org/apache/jackrabbit/jackrabbit-webdav/2.20.15/jackrabbit-webdav-2.20.15.pom",
-        "sha256": "ceb36a025c9673ec5dac9565e0d2df15d30fa7559419ebee506ef7709839f481",
-        "dest": "flatpak/java-deps/org/apache/jackrabbit/jackrabbit-webdav/2.20.15"
+        "url": "https://repo.maven.apache.org/maven2/org/apache/jackrabbit/jackrabbit-webdav/2.20.18/jackrabbit-webdav-2.20.18.pom",
+        "sha256": "bafe9956c47d6e2fc4ec79a16e5eeec8091d7f2514e9bab5b9e3abe4c21dfda6",
+        "dest": "flatpak/java-deps/org/apache/jackrabbit/jackrabbit-webdav/2.20.18"
     },
     {
         "type": "file",
@@ -595,9 +865,21 @@
     },
     {
         "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/org/apache/maven/maven-parent/33/maven-parent-33.pom",
+        "sha256": "3856e3fcd169502d5f12fe2452604ebf6c7c025f15656bfa558ea99ed29d73ea",
+        "dest": "flatpak/java-deps/org/apache/maven/maven-parent/33"
+    },
+    {
+        "type": "file",
         "url": "https://repo.maven.apache.org/maven2/org/apache/maven/maven-parent/34/maven-parent-34.pom",
         "sha256": "1a8faf7a6a2b848acb26a959954ee115c0d79dbe75a6206fb3b8c7c2f45a237f",
         "dest": "flatpak/java-deps/org/apache/maven/maven-parent/34"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/org/apache/maven/maven-parent/42/maven-parent-42.pom",
+        "sha256": "04534dea350a2187970a5b74444338bcf78ba8e537d44f262acfba16ebb33056",
+        "dest": "flatpak/java-deps/org/apache/maven/maven-parent/42"
     },
     {
         "type": "file",
@@ -847,6 +1129,18 @@
     },
     {
         "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/org/apache/maven/resolver/maven-resolver-api/1.4.1/maven-resolver-api-1.4.1.jar",
+        "sha256": "33dc67306cc95da14e5444e8b494d967924abf1d01bae1894676164cbd3f6112",
+        "dest": "flatpak/java-deps/org/apache/maven/resolver/maven-resolver-api/1.4.1"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/org/apache/maven/resolver/maven-resolver-api/1.4.1/maven-resolver-api-1.4.1.pom",
+        "sha256": "335513ce1dd2cf4c7d1dbfa1b8aa14656d9be5f9f3f0d0875ac528893c9f0f06",
+        "dest": "flatpak/java-deps/org/apache/maven/resolver/maven-resolver-api/1.4.1"
+    },
+    {
+        "type": "file",
         "url": "https://repo.maven.apache.org/maven2/org/apache/maven/resolver/maven-resolver-api/1.9.27/maven-resolver-api-1.9.27.jar",
         "sha256": "a895d222283666a7320ddc76615e2e93a41fabd93ce9a6bf9ddee39272bb87b4",
         "dest": "flatpak/java-deps/org/apache/maven/resolver/maven-resolver-api/1.9.27"
@@ -859,6 +1153,18 @@
     },
     {
         "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/org/apache/maven/resolver/maven-resolver-util/1.4.1/maven-resolver-util-1.4.1.jar",
+        "sha256": "6b2184872fa7cc2ef5a90481b56af9711c15b371e69ab52f0f31bf24e910dd82",
+        "dest": "flatpak/java-deps/org/apache/maven/resolver/maven-resolver-util/1.4.1"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/org/apache/maven/resolver/maven-resolver-util/1.4.1/maven-resolver-util-1.4.1.pom",
+        "sha256": "a58c932e967e85e7bcb8d4adaedd14a5221a1750a1d089c5086c4d73df505155",
+        "dest": "flatpak/java-deps/org/apache/maven/resolver/maven-resolver-util/1.4.1"
+    },
+    {
+        "type": "file",
         "url": "https://repo.maven.apache.org/maven2/org/apache/maven/resolver/maven-resolver-util/1.9.27/maven-resolver-util-1.9.27.jar",
         "sha256": "74a12548f0d6aad13c728666288c1e81201c24bd05bb4e4ec8c1558517b379a7",
         "dest": "flatpak/java-deps/org/apache/maven/resolver/maven-resolver-util/1.9.27"
@@ -868,6 +1174,12 @@
         "url": "https://repo.maven.apache.org/maven2/org/apache/maven/resolver/maven-resolver-util/1.9.27/maven-resolver-util-1.9.27.pom",
         "sha256": "b2b3c7774cdc61887da814b42338c9421babbab9b1e87c3e6493885ffda53231",
         "dest": "flatpak/java-deps/org/apache/maven/resolver/maven-resolver-util/1.9.27"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/org/apache/maven/resolver/maven-resolver/1.4.1/maven-resolver-1.4.1.pom",
+        "sha256": "831c3849751101226495acfe9119582feb734a4539b070e0fbd9e85b03b501ce",
+        "dest": "flatpak/java-deps/org/apache/maven/resolver/maven-resolver/1.4.1"
     },
     {
         "type": "file",
@@ -886,6 +1198,30 @@
         "url": "https://repo.maven.apache.org/maven2/org/apache/maven/shared/file-management/3.2.0/file-management-3.2.0.pom",
         "sha256": "04e3bdd6d1920d1cdba206bc35dd3c6e0646c5730969f8b5d5397e5f1c7b5edd",
         "dest": "flatpak/java-deps/org/apache/maven/shared/file-management/3.2.0"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/org/apache/maven/shared/maven-dependency-analyzer/1.14.1/maven-dependency-analyzer-1.14.1.jar",
+        "sha256": "88493689e519f1d2cee10d4e143d1001849c7d62db3746e98ce0c6f6facc4a2a",
+        "dest": "flatpak/java-deps/org/apache/maven/shared/maven-dependency-analyzer/1.14.1"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/org/apache/maven/shared/maven-dependency-analyzer/1.14.1/maven-dependency-analyzer-1.14.1.pom",
+        "sha256": "a9aa56c2a17b1b56c33ca829196e354771168e27b9c36beff26aeb46e5d38d26",
+        "dest": "flatpak/java-deps/org/apache/maven/shared/maven-dependency-analyzer/1.14.1"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/org/apache/maven/shared/maven-dependency-tree/3.3.0/maven-dependency-tree-3.3.0.jar",
+        "sha256": "a3353f6a82feb950d5e7e64b0cd4ceadea7eb62112e447172e34974a510316f4",
+        "dest": "flatpak/java-deps/org/apache/maven/shared/maven-dependency-tree/3.3.0"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/org/apache/maven/shared/maven-dependency-tree/3.3.0/maven-dependency-tree-3.3.0.pom",
+        "sha256": "06d3cdd58a0bcec206558ade256147aade63a166b042ef53215df6c51206d920",
+        "dest": "flatpak/java-deps/org/apache/maven/shared/maven-dependency-tree/3.3.0"
     },
     {
         "type": "file",
@@ -916,6 +1252,12 @@
         "url": "https://repo.maven.apache.org/maven2/org/apache/maven/shared/maven-shared-components/34/maven-shared-components-34.pom",
         "sha256": "64d0edb5f21cfff600b1c3ab7d45f9754cd18ba5fbf83b3d1bb7c4849437d8e3",
         "dest": "flatpak/java-deps/org/apache/maven/shared/maven-shared-components/34"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/org/apache/maven/shared/maven-shared-components/42/maven-shared-components-42.pom",
+        "sha256": "aa66faa11c11b900d099bfef0ee9fe8485d7e7fc74e87193e1f74572ed9587c5",
+        "dest": "flatpak/java-deps/org/apache/maven/shared/maven-shared-components/42"
     },
     {
         "type": "file",
@@ -1015,15 +1357,21 @@
     },
     {
         "type": "file",
-        "url": "https://repo.maven.apache.org/maven2/org/codehaus/jettison/jettison/1.5.4/jettison-1.5.4.jar",
-        "sha256": "fc3a68a7c17688ee50817340fef265d8d3f6c192c92bbee00d17f18a6d3dfeda",
-        "dest": "flatpak/java-deps/org/codehaus/jettison/jettison/1.5.4"
+        "url": "https://repo.maven.apache.org/maven2/org/assertj/assertj-bom/3.25.3/assertj-bom-3.25.3.pom",
+        "sha256": "91b7a19b77af5462c7290b91ac7c72c44d6483afea0b62536816e98f8d53f257",
+        "dest": "flatpak/java-deps/org/assertj/assertj-bom/3.25.3"
     },
     {
         "type": "file",
-        "url": "https://repo.maven.apache.org/maven2/org/codehaus/jettison/jettison/1.5.4/jettison-1.5.4.pom",
-        "sha256": "9d5b998af7e4ae2d93187128ec6cdcc677cd34f4913c457c2b7a84935e5c0a58",
-        "dest": "flatpak/java-deps/org/codehaus/jettison/jettison/1.5.4"
+        "url": "https://repo.maven.apache.org/maven2/org/codehaus/jettison/jettison/1.5.7/jettison-1.5.7.jar",
+        "sha256": "0fa0f1144fe37925e3568f8f5413ba5c0a551a243c47ec2d1885505e76a7b186",
+        "dest": "flatpak/java-deps/org/codehaus/jettison/jettison/1.5.7"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/org/codehaus/jettison/jettison/1.5.7/jettison-1.5.7.pom",
+        "sha256": "8d3c031ff27d183366a98ff13cce43228cd65ff9f230ccb88c479e5f2dc80d52",
+        "dest": "flatpak/java-deps/org/codehaus/jettison/jettison/1.5.7"
     },
     {
         "type": "file",
@@ -1375,6 +1723,90 @@
     },
     {
         "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/org/codehaus/woodstox/stax2-api/4.2.2/stax2-api-4.2.2.jar",
+        "sha256": "a61c48d553efad78bc01fffc4ac528bebbae64cbaec170b2a5e39cf61eb51abe",
+        "dest": "flatpak/java-deps/org/codehaus/woodstox/stax2-api/4.2.2"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/org/codehaus/woodstox/stax2-api/4.2.2/stax2-api-4.2.2.pom",
+        "sha256": "4e902ec556fc6598b41c2952ec1573edc815037e7330ec4922eab619422686e2",
+        "dest": "flatpak/java-deps/org/codehaus/woodstox/stax2-api/4.2.2"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/org/cyclonedx/cyclonedx-core-java/9.0.5/cyclonedx-core-java-9.0.5.jar",
+        "sha256": "9474c73a81d9be6206367d357a3449e03e70c69bc672d82be04f15806ef170fa",
+        "dest": "flatpak/java-deps/org/cyclonedx/cyclonedx-core-java/9.0.5"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/org/cyclonedx/cyclonedx-core-java/9.0.5/cyclonedx-core-java-9.0.5.pom",
+        "sha256": "344aed7d44b17cf9c5cea5541bf7b205d14cd9f4a4b89f2760d856f070db249a",
+        "dest": "flatpak/java-deps/org/cyclonedx/cyclonedx-core-java/9.0.5"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/org/cyclonedx/cyclonedx-maven-plugin/2.9.1/cyclonedx-maven-plugin-2.9.1.jar",
+        "sha256": "698e0f37184a5b28c245c4065fd036dfce253b52f82fbb7113d81d36326cc249",
+        "dest": "flatpak/java-deps/org/cyclonedx/cyclonedx-maven-plugin/2.9.1"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/org/cyclonedx/cyclonedx-maven-plugin/2.9.1/cyclonedx-maven-plugin-2.9.1.pom",
+        "sha256": "6d59f53f79605a9870d96770653b7461c2ca906d44b2be1a9c6050f3ba0fe7dd",
+        "dest": "flatpak/java-deps/org/cyclonedx/cyclonedx-maven-plugin/2.9.1"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/org/eclipse/platform/org.eclipse.swt.gtk.linux.aarch64/3.132.0/org.eclipse.swt.gtk.linux.aarch64-3.132.0.jar",
+        "sha256": "b1d1307bed067cef2c5c179a81d577d33efb7357a10f1b2a80ed7181b17331b6",
+        "dest": "flatpak/java-deps/org/eclipse/platform/org.eclipse.swt.gtk.linux.aarch64/3.132.0"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/org/eclipse/platform/org.eclipse.swt.gtk.linux.aarch64/3.132.0/org.eclipse.swt.gtk.linux.aarch64-3.132.0.pom",
+        "sha256": "224b38d20094f23bfd83a021692c42599c5d30642c8e5acbc5465ac1c46f46ad",
+        "dest": "flatpak/java-deps/org/eclipse/platform/org.eclipse.swt.gtk.linux.aarch64/3.132.0"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/org/eclipse/platform/org.eclipse.swt.gtk.linux.x86_64/3.132.0/org.eclipse.swt.gtk.linux.x86_64-3.132.0.jar",
+        "sha256": "e6bc74c55745aeb963265be23082dff0fb5e4a4be744c66e2cb7f08e7b2aac44",
+        "dest": "flatpak/java-deps/org/eclipse/platform/org.eclipse.swt.gtk.linux.x86_64/3.132.0"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/org/eclipse/platform/org.eclipse.swt.gtk.linux.x86_64/3.132.0/org.eclipse.swt.gtk.linux.x86_64-3.132.0.pom",
+        "sha256": "e42b895dd182baac0757eae71dcb15a7099cc86abb904eaecfe011596308b5c0",
+        "dest": "flatpak/java-deps/org/eclipse/platform/org.eclipse.swt.gtk.linux.x86_64/3.132.0"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/org/eclipse/platform/org.eclipse.swt.win32.win32.x86_64/3.132.0/org.eclipse.swt.win32.win32.x86_64-3.132.0.jar",
+        "sha256": "e7d7325c06b6ec5820d669e1f66515cca88a17f9522ef1e8bd1de65ff69eef9b",
+        "dest": "flatpak/java-deps/org/eclipse/platform/org.eclipse.swt.win32.win32.x86_64/3.132.0"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/org/eclipse/platform/org.eclipse.swt.win32.win32.x86_64/3.132.0/org.eclipse.swt.win32.win32.x86_64-3.132.0.pom",
+        "sha256": "d960888d32502ec258f8229f6506d6f04206938fbcf0b417e244fa6b250ee897",
+        "dest": "flatpak/java-deps/org/eclipse/platform/org.eclipse.swt.win32.win32.x86_64/3.132.0"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/org/eclipse/platform/org.eclipse.swt/3.132.0/org.eclipse.swt-3.132.0.jar",
+        "sha256": "bbfdbd0ac5749ee9525ed8a08c30c196ee0097e7634e384765803289fd04c66f",
+        "dest": "flatpak/java-deps/org/eclipse/platform/org.eclipse.swt/3.132.0"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/org/eclipse/platform/org.eclipse.swt/3.132.0/org.eclipse.swt-3.132.0.pom",
+        "sha256": "a5b8fb5f4303e4ba80218ae893b6a8786d9c2e18660987ddfd553a36b5aac91d",
+        "dest": "flatpak/java-deps/org/eclipse/platform/org.eclipse.swt/3.132.0"
+    },
+    {
+        "type": "file",
         "url": "https://repo.maven.apache.org/maven2/org/eclipse/sisu/org.eclipse.sisu.plexus/0.9.0.M4/org.eclipse.sisu.plexus-0.9.0.M4.jar",
         "sha256": "b90579bc652eac7331436e0a25533fce14130b9c6e015f2dd3a3d4bb07e942b7",
         "dest": "flatpak/java-deps/org/eclipse/sisu/org.eclipse.sisu.plexus/0.9.0.M4"
@@ -1429,9 +1861,27 @@
     },
     {
         "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/org/junit/junit-bom/5.11.0-M2/junit-bom-5.11.0-M2.pom",
+        "sha256": "4a3ffc4a4edcfec2cb5d619922706a9407161798571939f854dfda73e4e17cc8",
+        "dest": "flatpak/java-deps/org/junit/junit-bom/5.11.0-M2"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/org/junit/junit-bom/5.11.0/junit-bom-5.11.0.pom",
+        "sha256": "e67459d4882424ac6374f40db1c8f4a2e88946b340ba072c80be932a2be4644d",
+        "dest": "flatpak/java-deps/org/junit/junit-bom/5.11.0"
+    },
+    {
+        "type": "file",
         "url": "https://repo.maven.apache.org/maven2/org/junit/junit-bom/5.11.1/junit-bom-5.11.1.pom",
         "sha256": "c72124a9c9a79910c1858766b72c350e1a39244cbfb4b076348fbfe078281965",
         "dest": "flatpak/java-deps/org/junit/junit-bom/5.11.1"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/org/junit/junit-bom/5.11.2/junit-bom-5.11.2.pom",
+        "sha256": "f48e88538aac145eb3ae0345a9ebd055b28f329a35dce8d1e9281325ca9b0ea2",
+        "dest": "flatpak/java-deps/org/junit/junit-bom/5.11.2"
     },
     {
         "type": "file",
@@ -1492,6 +1942,12 @@
         "url": "https://repo.maven.apache.org/maven2/org/junit/junit-bom/5.9.3/junit-bom-5.9.3.pom",
         "sha256": "4d0329cd9e72f2420e5ca15724cbfe6ffa6e5fd2888361516271190fdc342ed7",
         "dest": "flatpak/java-deps/org/junit/junit-bom/5.9.3"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/org/mockito/mockito-bom/4.11.0/mockito-bom-4.11.0.pom",
+        "sha256": "d8531a746c988f7f68ed5f188cdea945006aea993ec5df9e524e0d27d61491da",
+        "dest": "flatpak/java-deps/org/mockito/mockito-bom/4.11.0"
     },
     {
         "type": "file",
@@ -1693,6 +2149,24 @@
     },
     {
         "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/org/ow2/asm/asm/9.7/asm-9.7.jar",
+        "sha256": "adf46d5e34940bdf148ecdd26a9ee8eea94496a72034ff7141066b3eea5c4e9d",
+        "dest": "flatpak/java-deps/org/ow2/asm/asm/9.7"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/org/ow2/asm/asm/9.7/asm-9.7.pom",
+        "sha256": "de00115f1d84f3a0b2ee3a4b6f6192d066f86d185d67b9d1522f2c80feac5f00",
+        "dest": "flatpak/java-deps/org/ow2/asm/asm/9.7"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/org/ow2/ow2/1.5.1/ow2-1.5.1.pom",
+        "sha256": "321ddbb7ee6fe4f53dea6b4cd6db74154d6bfa42391c1f763b361b9f485acf05",
+        "dest": "flatpak/java-deps/org/ow2/ow2/1.5.1"
+    },
+    {
+        "type": "file",
         "url": "https://repo.maven.apache.org/maven2/org/ow2/ow2/1.5/ow2-1.5.pom",
         "sha256": "0f8a1b116e760b8fe6389c51b84e4b07a70fc11082d4f936e453b583dd50b43b",
         "dest": "flatpak/java-deps/org/ow2/ow2/1.5"
@@ -1735,6 +2209,12 @@
     },
     {
         "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/org/slf4j/slf4j-api/2.0.13/slf4j-api-2.0.13.pom",
+        "sha256": "51805cfda80ca2ac82041b906d9865d39e9823e358a0eeb62379dfed475c1571",
+        "dest": "flatpak/java-deps/org/slf4j/slf4j-api/2.0.13"
+    },
+    {
+        "type": "file",
         "url": "https://repo.maven.apache.org/maven2/org/slf4j/slf4j-api/2.0.16/slf4j-api-2.0.16.jar",
         "sha256": "a12578dde1ba00bd9b816d388a0b879928d00bab3c83c240f7013bf4196c579a",
         "dest": "flatpak/java-deps/org/slf4j/slf4j-api/2.0.16"
@@ -1744,6 +2224,12 @@
         "url": "https://repo.maven.apache.org/maven2/org/slf4j/slf4j-api/2.0.16/slf4j-api-2.0.16.pom",
         "sha256": "b1a00f5b1c4dbe62b805d65d23911a6f77063889d7cb1e86fe8389d6190473f7",
         "dest": "flatpak/java-deps/org/slf4j/slf4j-api/2.0.16"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/org/slf4j/slf4j-bom/2.0.13/slf4j-bom-2.0.13.pom",
+        "sha256": "7af272d7a738e2b98763791ffdd896040e8beb298a88fd606214407976cd310a",
+        "dest": "flatpak/java-deps/org/slf4j/slf4j-bom/2.0.13"
     },
     {
         "type": "file",
@@ -1774,6 +2260,12 @@
         "url": "https://repo.maven.apache.org/maven2/org/slf4j/slf4j-parent/1.7.36/slf4j-parent-1.7.36.pom",
         "sha256": "bb388d37fbcdd3cde64c3cede21838693218dc451f04040c5df360a78ed7e812",
         "dest": "flatpak/java-deps/org/slf4j/slf4j-parent/1.7.36"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/org/slf4j/slf4j-parent/2.0.13/slf4j-parent-2.0.13.pom",
+        "sha256": "67facfd51f06935cea85615a04775d70d80bfd03ad0f37670351f920ed0bb58a",
+        "dest": "flatpak/java-deps/org/slf4j/slf4j-parent/2.0.13"
     },
     {
         "type": "file",
@@ -1882,5 +2374,23 @@
         "url": "https://repo.maven.apache.org/maven2/org/tukaani/xz/1.12/xz-1.12.pom",
         "sha256": "937b44d869c059c39f07ae194d8cd6219f5aebf2200ef9707f0b50b7837da281",
         "dest": "flatpak/java-deps/org/tukaani/xz/1.12"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/org/yaml/snakeyaml/2.2/snakeyaml-2.2.jar",
+        "sha256": "1467931448a0817696ae2805b7b8b20bfb082652bf9c4efaed528930dc49389b",
+        "dest": "flatpak/java-deps/org/yaml/snakeyaml/2.2"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/org/yaml/snakeyaml/2.2/snakeyaml-2.2.pom",
+        "sha256": "e982eadc788c69cf2e4de50a9f632b182c31dba50612830d348fc4b4ba8dd7d6",
+        "dest": "flatpak/java-deps/org/yaml/snakeyaml/2.2"
+    },
+    {
+        "type": "file",
+        "url": "https://repo.maven.apache.org/maven2/xyz/cofe/winrun4j/0.4.5/winrun4j-0.4.5.pom",
+        "sha256": "98318a697537edb39bb89f987d4b1dfb296e58499239099f545bbbd1d955a35b",
+        "dest": "flatpak/java-deps/xyz/cofe/winrun4j/0.4.5"
     }
 ]
