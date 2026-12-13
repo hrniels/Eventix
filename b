@@ -347,7 +347,12 @@ def cmd_format_check(args):
 
 def cmd_flatpak_sources(args):
     """Generates the Flatpak sources for later package builds or FlatHub."""
-    sdk_id = "org.gnome.Sdk//50"
+    manifest_path = Path("flatpak") / f"{APP_ID}.json"
+    with manifest_path.open() as f:
+        manifest = json.load(f)
+    sdk = manifest["sdk"]
+    sdk_branch = manifest["runtime-version"]
+    sdk_id = f"{sdk}//{sdk_branch}"
 
     # Ensure cargo-sources.json is up to date
     venv_bin = PY_VENV / "bin"
@@ -369,7 +374,8 @@ def cmd_flatpak_sources(args):
     ], check=True)
 
     # prevent question of whether to install it into system or user
-    user_flag = ["--user"] if (Path.home() / ".local/share/flatpak/runtime/org.gnome.Sdk/x86_64/50").exists() else []
+    user_sdk = Path.home() / ".local/share/flatpak/runtime" / sdk / "x86_64" / sdk_branch
+    user_flag = ["--user"] if user_sdk.exists() else []
     # build DavMail and generate source list
     with tempfile.TemporaryDirectory(dir="flatpak") as tmp_javadeps:
         # Use relative path for Maven repo local to avoid flatpak-in-flatpak issues
