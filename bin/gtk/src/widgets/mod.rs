@@ -45,3 +45,24 @@ const MONTHS: [&str; 12] = [
     "November",
     "December",
 ];
+
+#[cfg(test)]
+fn present_and_wait_for_active(window: &gtk::Window, child: &impl gtk::prelude::IsA<gtk::Widget>) {
+    use std::time::{Duration, Instant};
+
+    use gtk::prelude::*;
+
+    window.present();
+    // Focus and the first layout can arrive after the GLib event queue first empties.
+    let context = gtk::glib::MainContext::default();
+    let deadline = Instant::now() + Duration::from_secs(10);
+    while !window.is_active() || !child.is_mapped() || child.width() <= 0 || child.height() <= 0 {
+        assert!(
+            Instant::now() < deadline,
+            "test window did not become active and lay out its child"
+        );
+        if !context.iteration(false) {
+            std::thread::sleep(Duration::from_millis(1));
+        }
+    }
+}
