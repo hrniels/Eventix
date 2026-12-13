@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797149049524,
+  "lastUpdate": 1797149865222,
   "repoUrl": "https://github.com/hrniels/Eventix",
   "entries": {
     "Eventix List Benchmark": [
@@ -12773,6 +12773,31 @@ window.BENCHMARK_DATA = {
           {
             "name": "ics/parse_directory/generated_calendar_dir",
             "value": 15016154.599999998,
+            "unit": "ns"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "name": "hrniels",
+            "username": "hrniels"
+          },
+          "committer": {
+            "name": "hrniels",
+            "username": "hrniels"
+          },
+          "id": "4577e58da5329328a2a58d5791360fff39c5c5dd",
+          "message": "Dependency update",
+          "timestamp": "2026-12-02T11:03:02Z",
+          "url": "https://github.com/hrniels/Eventix/pull/73/commits/4577e58da5329328a2a58d5791360fff39c5c5dd"
+        },
+        "date": 1797149864832,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "ics/parse_directory/generated_calendar_dir",
+            "value": 22721339.633333333,
             "unit": "ns"
           }
         ]
