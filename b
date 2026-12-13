@@ -2,6 +2,8 @@
 
 import argparse
 from contextlib import contextmanager
+import errno
+import fcntl
 import fnmatch
 import json
 import os
@@ -497,14 +499,43 @@ def _create_archives(app_id):
     return archives
 
 
+def _cleanup_stale_rofiles():
+    """Attempts to detach disconnected mounts left by older local builds."""
+    try:
+        entries = list((STATE_DIR / "rofiles").iterdir())
+    except FileNotFoundError:
+        return
+
+    for path in entries:
+        if not path.name.startswith("rofiles-") or path.name.endswith("-lock"):
+            continue
+        try:
+            path.lstat()
+        except FileNotFoundError:
+            continue
+        except OSError as error:
+            if error.errno != errno.ENOTCONN:
+                raise
+            fusermount = shutil.which("fusermount3") or shutil.which("fusermount")
+            if fusermount is None:
+                print(f"Cannot detach stale mount {path}: fusermount is missing", file=sys.stderr)
+                return
+            try:
+                subprocess.run([fusermount, "-u", "-z", str(path.absolute())], check=True)
+            except (OSError, subprocess.CalledProcessError) as error:
+                print(f"Could not detach stale mount {path}: {error}", file=sys.stderr)
+
+
 def _run_flatpak_builder(manifest_path, extra_args):
-    """Run the flatpak builder command with given extra arguments."""
-    # Ctrl-C stops the launcher; also tear down its sandboxed build processes.
+    """Runs Flatpak Builder without creating FUSE mounts."""
+    _cleanup_stale_rofiles()
+    # Ctrl-C can kill rofiles-fuse before its mount is detached.
     subprocess.run([
         "flatpak", "run", "--die-with-parent", "--command=flathub-build",
         "--filesystem=" + str(Path.cwd()), "org.flatpak.Builder",
         "--state-dir=" + str(STATE_DIR),
         "--repo=" + str(REPO_DIR),
+        "--disable-rofiles-fuse",
         "--delete-build-dirs",
         *extra_args,
         manifest_path,
@@ -547,10 +578,18 @@ def cmd_flatpak_build(args):
             "flatpak", "build-bundle", str(REPO_DIR), "flatpak/Eventix.flatpak", APP_ID
         ], check=True)
     finally:
-        os.unlink(tmp_manifest_path)
-
-    # remove builddir; apparently we cannot control where that's stored
-    shutil.rmtree("builddir", ignore_errors=True)
+        # flathub-build uses a fixed output directory even when the build fails.
+        build_failed = sys.exc_info()[0] is not None
+        try:
+            shutil.rmtree("builddir")
+        except FileNotFoundError:
+            pass
+        except OSError as error:
+            if not build_failed:
+                raise
+            print(f"Flatpak build directory cleanup failed: {error}", file=sys.stderr)
+        finally:
+            Path(tmp_manifest_path).unlink(missing_ok=True)
 
     print()
     print("Flatpak ready. You can install it via:")
@@ -693,7 +732,14 @@ def main():
         args.cargo_args = unknown
     elif unknown:
         parser.error("unrecognized arguments: {}".format(" ".join(unknown)))
-    args.func(args)
+    if args.command.startswith("flatpak"):
+        # Flatpak commands in this checkout share the archives, build directory and cache.
+        STATE_DIR.mkdir(parents=True, exist_ok=True)
+        with (STATE_DIR / "eventix.lock").open("a") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            args.func(args)
+    else:
+        args.func(args)
 
 
 if __name__ == "__main__":
