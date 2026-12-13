@@ -122,6 +122,9 @@ def main():
     r = re.compile('https://[\\w/\\-?=%.]+\\.[\\w/\\-?=%.]+')
     with open(args.input,'r') as f:
         for lines in f:
+            # Maven can probe for POMs that do not exist; keep successful transfers only.
+            if args.maven_repo and 'Downloaded from ' not in lines:
+                continue
             res = r.findall(lines)
             for url in res:
                 if url.endswith('.jar') or url.endswith('.pom'):
