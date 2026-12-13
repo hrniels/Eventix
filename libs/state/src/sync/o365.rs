@@ -398,6 +398,9 @@ impl O365 {
             .write_all(b"davmail.disableTrayActivitySwitch=true\n")
             .await?;
         props
+            .write_all(b"davmail.caldav.enableOnlineMeeting=false\n")
+            .await?;
+        props
             .write_all(b"davmail.showStartupBanner=false\n")
             .await?;
         if let Some(token) = token {

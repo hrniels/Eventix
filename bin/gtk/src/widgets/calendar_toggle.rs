@@ -4,44 +4,54 @@
 
 use gtk::{gdk, prelude::*};
 
-use super::ColorDot;
+use super::color_dot::draw_circle;
+
+const INACTIVE_COLOR: gdk::RGBA = gdk::RGBA::new(0.65, 0.65, 0.65, 1.0);
 
 /// A calendar visibility toggle with an optional contrasting error mark.
 pub(crate) struct CalendarToggle {
     pub widget: gtk::ToggleButton,
     warning: gtk::DrawingArea,
-    background: String,
 }
 
 impl CalendarToggle {
     pub fn new(name: &str, background: &str, size: i32) -> Self {
         let builder = gtk::Builder::from_resource(resource_path!("widgets/calendar_toggle.ui"));
         let widget: gtk::ToggleButton = builder.object("calendar_toggle").expect("calendar toggle");
-        let warning = builder.object("warning").expect("calendar warning");
-        let dot = ColorDot::from_widget(builder.object("dot").expect("calendar dot"));
-        dot.widget.set_size_request(size, size);
+        let warning: gtk::DrawingArea = builder.object("warning").expect("calendar warning");
+        let dot: gtk::DrawingArea = builder.object("dot").expect("calendar dot");
+        dot.set_size_request(size, size);
         widget.set_tooltip_text(Some(name));
         widget.update_property(&[gtk::accessible::Property::Label(name)]);
-        dot.bind_toggle(
-            &widget,
-            background.parse().unwrap_or(gdk::RGBA::TRANSPARENT),
-        );
-        Self {
-            widget,
-            warning,
-            background: background.into(),
-        }
-    }
 
-    pub fn update(&self, name: &str, active: bool, error: Option<&str>) {
-        self.widget.set_active(active);
-        self.widget
-            .update_property(&[gtk::accessible::Property::Label(name)]);
-        let tooltip = error.map_or_else(|| name.to_owned(), |error| format!("{name}\n{error}"));
-        self.widget.set_tooltip_text(Some(&tooltip));
-        self.warning.set_visible(error.is_some());
-        let color = sync_error_color(&self.background, active);
-        self.warning.set_draw_func(move |_, cr, width, height| {
+        let background = background.parse().unwrap_or(gdk::RGBA::TRANSPARENT);
+        let weak_button = widget.downgrade();
+        dot.set_draw_func(move |_, cr, width, height| {
+            let Some(button) = weak_button.upgrade() else {
+                return;
+            };
+            let hovered = button.state_flags().contains(gtk::StateFlags::PRELIGHT);
+            let color = if button.is_active() || hovered {
+                background
+            } else {
+                INACTIVE_COLOR
+            };
+            draw_circle(cr, width, height, color, hovered);
+        });
+
+        let calendar_mark = sync_error_color(background);
+        let inactive_mark = sync_error_color(INACTIVE_COLOR);
+        let weak_button = widget.downgrade();
+        warning.set_draw_func(move |_, cr, width, height| {
+            let Some(button) = weak_button.upgrade() else {
+                return;
+            };
+            let hovered = button.state_flags().contains(gtk::StateFlags::PRELIGHT);
+            let color = if button.is_active() || hovered {
+                calendar_mark
+            } else {
+                inactive_mark
+            };
             cr.set_source_rgb(
                 color.red().into(),
                 color.green().into(),
@@ -53,17 +63,32 @@ impl CalendarToggle {
             cr.rectangle(x - 1.0, y + 4.0, 2.0, 2.0);
             let _ = cr.fill();
         });
-        self.warning.queue_draw();
+
+        let weak_dot = dot.downgrade();
+        let weak_warning = warning.downgrade();
+        widget.connect_state_flags_changed(move |_, _| {
+            if let Some(dot) = weak_dot.upgrade() {
+                dot.queue_draw();
+            }
+            if let Some(warning) = weak_warning.upgrade() {
+                warning.queue_draw();
+            }
+        });
+        Self { widget, warning }
+    }
+
+    pub fn update(&self, name: &str, active: bool, error: Option<&str>) {
+        self.widget.set_active(active);
+        self.widget
+            .update_property(&[gtk::accessible::Property::Label(name)]);
+        let tooltip = error.map_or_else(|| name.to_owned(), |error| format!("{name}\n{error}"));
+        self.widget.set_tooltip_text(Some(&tooltip));
+        self.warning.set_visible(error.is_some());
     }
 }
 
 /// Chooses a contrasting foreground, preferring white on darker mid-tone circles.
-fn sync_error_color(background: &str, enabled: bool) -> gdk::RGBA {
-    let background = if enabled {
-        background.parse().unwrap_or(gdk::RGBA::BLACK)
-    } else {
-        gdk::RGBA::new(0.65, 0.65, 0.65, 1.0)
-    };
+fn sync_error_color(background: gdk::RGBA) -> gdk::RGBA {
     let linear = |channel: f32| {
         let channel = f64::from(channel);
         if channel <= 0.04045 {
@@ -85,19 +110,23 @@ fn sync_error_color(background: &str, enabled: bool) -> gdk::RGBA {
 
 #[cfg(test)]
 mod tests {
-    use super::sync_error_color;
+    use super::{INACTIVE_COLOR, sync_error_color};
     use gtk::gdk;
 
     #[test]
     fn error_mark_contrasts_with_calendar_colors_and_inactive_gray() {
         for background in ["#000000", "#0000ff", "#333333", "#ff0000", "#ed3346"] {
-            assert_eq!(sync_error_color(background, true), gdk::RGBA::WHITE);
+            assert_eq!(
+                sync_error_color(background.parse().unwrap()),
+                gdk::RGBA::WHITE
+            );
         }
         for background in ["#ffffff", "#ffff00", "#bbbbbb"] {
-            assert_eq!(sync_error_color(background, true), gdk::RGBA::BLACK);
+            assert_eq!(
+                sync_error_color(background.parse().unwrap()),
+                gdk::RGBA::BLACK
+            );
         }
-        for background in ["#000000", "#ffffff", "#0000ff"] {
-            assert_eq!(sync_error_color(background, false), gdk::RGBA::BLACK);
-        }
+        assert_eq!(sync_error_color(INACTIVE_COLOR), gdk::RGBA::BLACK);
     }
 }

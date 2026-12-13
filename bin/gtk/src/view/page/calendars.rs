@@ -148,6 +148,34 @@ mod tests {
         assert!(circle_bounds.width() >= 22.0);
         assert!(last_circle_bounds.x() + last_circle_bounds.width() < reload_bounds.x());
 
+        let circle_fill = |button: &gtk::ToggleButton| {
+            let overlay = button.child().unwrap();
+            let dot = overlay.first_child().unwrap();
+            let snapshot = gtk::Snapshot::new();
+            overlay.snapshot_child(&dot, &snapshot);
+            let texture = window
+                .renderer()
+                .unwrap()
+                .render_texture(snapshot.to_node().unwrap(), None);
+            let stride = texture.width() as usize * 4;
+            let mut pixels = vec![0; stride * texture.height() as usize];
+            texture.download(&mut pixels, stride);
+            let center = texture.height() as usize / 2 * stride + texture.width() as usize / 2 * 4;
+            u32::from_ne_bytes(pixels[center..center + 4].try_into().unwrap())
+        };
+        let inactive_fill = circle_fill(&first);
+        assert_eq!((inactive_fill >> 16) & 0xff, inactive_fill & 0xff);
+        first.set_state_flags(gtk::StateFlags::PRELIGHT, false);
+        assert_eq!(circle_fill(&first), 0xffff0000);
+        assert!(!first.is_active());
+        first.unset_state_flags(gtk::StateFlags::PRELIGHT);
+        assert_eq!(circle_fill(&first), inactive_fill);
+
+        assert_eq!(circle_fill(&second), 0xff0000ff);
+        second.set_state_flags(gtk::StateFlags::PRELIGHT, false);
+        assert_eq!(circle_fill(&second), 0xff0000ff);
+        second.unset_state_flags(gtk::StateFlags::PRELIGHT);
+
         calendars[0].enabled = true;
         calendars[1].enabled = false;
         imp.calendar_toggles.update(&page, calendars.clone());

@@ -51,6 +51,7 @@ mod tests {
     use gtk::{gdk, prelude::*};
 
     use super::enable_arrow_keys;
+    use crate::widgets::present_and_wait_for_active;
 
     #[test]
     #[ignore = "requires a GTK display"]
@@ -59,9 +60,11 @@ mod tests {
         let window = gtk::Window::new();
         let content = gtk::Box::new(gtk::Orientation::Vertical, 6);
         let buttons: Vec<_> = (0..4).map(|_| gtk::CheckButton::new()).collect();
+        for button in &buttons[1..] {
+            button.set_group(Some(&buttons[0]));
+        }
         let mut rows = Vec::new();
         for button in &buttons {
-            button.set_group(Some(&buttons[0]));
             let row = gtk::Box::new(gtk::Orientation::Horizontal, 6);
             row.append(button);
             row.append(&gtk::Entry::new());
@@ -70,8 +73,7 @@ mod tests {
         }
         enable_arrow_keys(&buttons);
         window.set_child(Some(&content));
-        window.present();
-        while gtk::glib::MainContext::default().iteration(false) {}
+        present_and_wait_for_active(&window, &buttons[0]);
 
         let press = |index: usize, key, modifiers| {
             let controllers = buttons[index].observe_controllers();

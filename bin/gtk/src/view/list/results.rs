@@ -142,7 +142,7 @@ fn install_keyboard(list: &gtk::ListView, slots: &Slots) {
             .find(|(item, _)| item.position() == position)
             .map(|(_, content)| content.clone());
         if let Some(content) = content {
-            content.open_menu();
+            content.activate();
         }
     });
     let keys = gtk::EventControllerKey::new();
@@ -153,7 +153,7 @@ fn install_keyboard(list: &gtk::ListView, slots: &Slots) {
         let Some(list) = weak_list.upgrade() else {
             return glib::Propagation::Proceed;
         };
-        // Menus retain their own keyboard navigation and activation.
+        // Menus and the disclosure button retain their own activation keys.
         if !modifiers.is_empty()
             || !matches!(
                 key,
@@ -166,7 +166,16 @@ fn install_keyboard(list: &gtk::ListView, slots: &Slots) {
             || list
                 .root()
                 .and_then(|root| root.focus())
-                .is_some_and(|focus| focus.ancestor(gtk::Popover::static_type()).is_some())
+                .is_some_and(|focus| {
+                    focus.ancestor(gtk::Popover::static_type()).is_some()
+                        || (focus.has_css_class("ev_list_disclosure")
+                            && matches!(
+                                key,
+                                gtk::gdk::Key::space
+                                    | gtk::gdk::Key::Return
+                                    | gtk::gdk::Key::KP_Enter
+                            ))
+                })
         {
             return glib::Propagation::Proceed;
         }

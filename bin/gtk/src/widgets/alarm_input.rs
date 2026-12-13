@@ -272,6 +272,7 @@ mod tests {
     use gtk::prelude::*;
 
     use super::AlarmInput;
+    use crate::widgets::present_and_wait_for_active;
 
     #[test]
     #[ignore = "requires a GTK display"]
@@ -303,17 +304,7 @@ mod tests {
         let absolute_controls = absolute_row.last_child().unwrap();
         let window = gtk::Window::new();
         window.set_child(Some(&alarm.widget));
-        window.present();
-        // An empty GLib queue does not mean the window manager has granted focus yet.
-        let started = std::time::Instant::now();
-        while !window.is_active() || !absolute.is_mapped() {
-            assert!(
-                started.elapsed() < std::time::Duration::from_secs(10),
-                "alarm window did not become active and map its choices"
-            );
-            gtk::glib::MainContext::default().iteration(false);
-            std::thread::sleep(std::time::Duration::from_millis(1));
-        }
+        present_and_wait_for_active(&window, &absolute);
         let next = |button: &gtk::CheckButton| {
             assert!(button.grab_focus());
             let controllers = button.observe_controllers();

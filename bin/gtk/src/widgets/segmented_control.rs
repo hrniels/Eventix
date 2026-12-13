@@ -141,6 +141,7 @@ mod tests {
     use gtk::{gdk, prelude::*};
 
     use super::SegmentedControl;
+    use crate::widgets::present_and_wait_for_active;
 
     #[test]
     #[ignore = "requires a GTK display"]
@@ -182,10 +183,9 @@ mod tests {
         content.append(&control.widget);
         content.append(&after);
         window.set_child(Some(&content));
-        window.present();
-        while gtk::glib::MainContext::default().iteration(false) {}
+        present_and_wait_for_active(&window, &control.widget);
 
-        before.grab_focus();
+        assert!(before.grab_focus());
         assert!(window.child_focus(gtk::DirectionType::TabForward));
         assert!(control.buttons[1].has_focus());
         assert!(window.child_focus(gtk::DirectionType::TabForward));

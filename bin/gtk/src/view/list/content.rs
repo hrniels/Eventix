@@ -26,6 +26,7 @@ use super::{
 };
 
 const ICON_SIZE: i32 = 20;
+
 type ExpansionTarget = Rc<RefCell<Option<(ItemId, chrono_tz::Tz)>>>;
 
 /// Retains a factory slot's widgets while its bound item changes.
@@ -35,7 +36,8 @@ pub(super) struct Content {
     kind: gtk::Image,
     marker: Marker,
     summary: gtk::Label,
-    disclosure: gtk::Image,
+    disclosure: gtk::Button,
+    disclosure_region: gtk::Box,
     completed: gtk::Image,
     indicators: EventIndicators,
     date: gtk::Label,
@@ -64,16 +66,21 @@ impl Content {
         content.insert_child_after(&summary_column, summary.prev_sibling().as_ref());
         content.remove(&summary);
         summary_column.append(&summary);
-        let disclosure = gtk::Image::from_icon_name("pan-end-symbolic");
-        disclosure.set_pixel_size(16);
+        let disclosure = gtk::Button::from_icon_name("pan-end-symbolic");
+        disclosure.set_size_request(36, 34);
+        disclosure.set_valign(gtk::Align::Center);
+        disclosure.set_cursor_from_name(Some("pointer"));
         disclosure.add_css_class("ev_list_disclosure");
-        summary_column.append(&disclosure);
+        let disclosure_region = gtk::Box::new(gtk::Orientation::Horizontal, 0);
+        disclosure_region.set_valign(gtk::Align::Center);
+        disclosure_region.append(&disclosure);
+        summary_column.append(&disclosure_region);
         let indicators: EventIndicators = builder.object("indicators").unwrap();
         indicators.set_pixel_size(ICON_SIZE);
         let menu = actions::empty_button(&content);
         content.append(&menu);
         let expansion = ExpansionTarget::default();
-        install_expansion(&content, &expansion, model);
+        install_expansion(&disclosure, &disclosure_region, &expansion, model);
         let widget = FixedRow::new();
         widget.set_child(&content);
         content.set_visible(false);
@@ -84,6 +91,7 @@ impl Content {
             marker,
             summary,
             disclosure,
+            disclosure_region,
             indicators,
             menu,
             completed: builder.object("completed").unwrap(),
@@ -223,6 +231,14 @@ impl Content {
         }
     }
 
+    pub fn activate(&self) {
+        if self.menu.is_mapped() {
+            let _ = self.menu.activate_action("item.details", None);
+        } else {
+            self.open_menu();
+        }
+    }
+
     pub fn toggle_occurrences(&self, expanded: Option<bool>) {
         let target = self.expansion.borrow().clone();
         if let Some((id, timezone)) = target
@@ -277,24 +293,21 @@ impl Content {
                 .upgrade()
                 .is_some_and(|model| model.is_expanded(id))
         });
-        self.disclosure.set_visible(id.is_some());
+        self.disclosure_region.set_visible(id.is_some());
+        self.disclosure.set_icon_name(if expanded == Some(true) {
+            "pan-down-symbolic"
+        } else {
+            "pan-end-symbolic"
+        });
+        let label = locale.translate(if expanded == Some(true) {
+            "Collapse occurrences"
+        } else {
+            "Expand occurrences"
+        });
+        self.disclosure.set_tooltip_text(Some(label));
         self.disclosure
-            .set_icon_name(Some(if expanded == Some(true) {
-                "pan-down-symbolic"
-            } else {
-                "pan-end-symbolic"
-            }));
-        self.content.set_focusable(false);
-        self.content
-            .set_cursor_from_name(id.as_ref().map(|_| "pointer"));
-        self.content.set_tooltip_text(id.as_ref().map(|_| {
-            locale.translate(if expanded == Some(true) {
-                "Collapse occurrences"
-            } else {
-                "Expand occurrences"
-            })
-        }));
-        self.content
+            .update_property(&[gtk::accessible::Property::Label(label)]);
+        self.disclosure
             .update_state(&[gtk::accessible::State::Expanded(expanded)]);
         self.expansion
             .replace(id.map(|id| (id, *locale.timezone())));
@@ -324,31 +337,44 @@ fn set_text(label: &gtk::Label, text: &str) {
     label.set_visible(!text.is_empty());
 }
 
-fn install_expansion(content: &gtk::Box, target: &ExpansionTarget, model: &ListModel) {
-    // Controllers outlive bindings. Copy the current target before dispatch, since
-    // expanding a series can synchronously refresh this slot and replace its target.
+fn install_expansion(
+    button: &gtk::Button,
+    region: &gtk::Box,
+    target: &ExpansionTarget,
+    model: &ListModel,
+) {
     let click = gtk::GestureClick::new();
     click.set_button(gtk::gdk::BUTTON_PRIMARY);
-    let weak_content = content.downgrade();
-    let weak_model = model.downgrade();
-    let clicked = target.clone();
-    click.connect_released(move |gesture, _, x, y| {
-        let Some(content) = weak_content.upgrade() else {
-            return;
-        };
-        if let Some(menu) = content.last_child()
-            && let Some(widget) = content.pick(x, y, gtk::PickFlags::DEFAULT)
-            && (widget == menu || widget.is_ancestor(&menu))
+    click.set_propagation_phase(gtk::PropagationPhase::Capture);
+    // Capture on the wrapper so neither the native button nor the row handles repeats.
+    let weak = button.downgrade();
+    click.connect_pressed(move |gesture, presses, _, _| {
+        gesture.set_state(gtk::EventSequenceState::Claimed);
+        if presses == 1
+            && let Some(button) = weak.upgrade()
         {
-            return;
+            button.grab_focus();
         }
-        let target = clicked.borrow().clone();
+    });
+    let weak = button.downgrade();
+    click.connect_released(move |gesture, presses, x, y| {
+        if presses == 1
+            && let Some(region) = gesture.widget()
+            && region.contains(x, y)
+            && let Some(button) = weak.upgrade()
+        {
+            button.emit_clicked();
+        }
+    });
+    region.add_controller(click);
+    let weak_model = model.downgrade();
+    let target = target.clone();
+    button.connect_clicked(move |_| {
+        let target = target.borrow().clone();
         if let Some((id, timezone)) = target
             && let Some(model) = weak_model.upgrade()
         {
-            gesture.set_state(gtk::EventSequenceState::Claimed);
             model.toggle(&id, &timezone);
         }
     });
-    content.add_controller(click);
 }
