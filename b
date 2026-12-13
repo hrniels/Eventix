@@ -97,7 +97,7 @@ def cmd_import(args):
 
 def cmd_davmail(args):
     """Builds Davmail using Maven and Ant."""
-    subprocess.run(["mvn", "install"], cwd='contrib/davmail', check=True)
+    subprocess.run(["mvn", "install", "-DskipTests"], cwd='contrib/davmail', check=True)
     subprocess.run(["ant", "dist"], cwd='contrib/davmail', check=True)
 
 
@@ -391,7 +391,7 @@ def cmd_flatpak_sources(args):
                         "export PATH=/usr/lib/sdk/openjdk/bin:$PATH && "
                         "export JAVA_HOME=/usr/lib/sdk/openjdk && "
                         "cd contrib/davmail && "
-                        "mvn install -Dmaven.repo.local=" + rel_tmp_javadeps,
+                        "mvn install -DskipTests -Dmaven.repo.local=" + rel_tmp_javadeps,
                     ], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
                     stdout, stderr = process.communicate()
                     f.write(stdout.decode())
